@@ -26,9 +26,10 @@ class EditorController extends Controller
         ]);
 
         $image = $request->file('image');
-        $path  = $image->store('wangeditor', 'admin');
+        $disk = config('admin.extensions.wangeditor.disk', 'admin');
+        $path  = $image->store('wangeditor', $disk);
 
-        $url = Storage::disk('admin')->url($path);
+        $url = Storage::disk($disk)->url($path);
 
         return response()->json([
             'errno' => 0,
@@ -39,6 +40,7 @@ class EditorController extends Controller
             ],
         ]);
     }
+
     public function uploadVideo(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -54,9 +56,10 @@ class EditorController extends Controller
         }
 
         $video = $request->file('video');
-        $path  = $video->store('wangeditor', 'admin');
+        $disk = config('admin.extensions.wangeditor.disk', 'admin');
+        $path  = $video->store('wangeditor', $disk);
 
-        $url = Storage::url($path);
+        $url = Storage::disk($disk)->url($path);
 
         return response()->json([
             'errno' => 0,
@@ -66,17 +69,25 @@ class EditorController extends Controller
             ],
         ]);
     }
+
+    /**
+     * upload file
+     * 
+     * @deprecated  not used
+     * @param Request $request
+     * @return void
+     */
     public function uploadFile(Request $request)
     {
-
         $request->validate([
             'file' => 'required|file',
         ]);
 
         $file = $request->file('file');
-        $path = $file->store('wangeditor', 'admin');
+        $disk = config('admin.extensions.wangeditor.disk', 'admin');
+        $path = $file->store('wangeditor', $disk);
 
-        $url = Storage::disk('admin')->url($path);
+        $url = Storage::disk($disk)->url($path);
 
         return [
             'error' => 0,
@@ -84,6 +95,5 @@ class EditorController extends Controller
                 'url' => $url,
             ],
         ];
-
     }
 }

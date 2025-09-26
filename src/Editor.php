@@ -39,8 +39,8 @@ class Editor extends Field
 
         $content = old($this->column, $this->value()) ;// $this->value;
         $content = str_replace("`", '', $content);
-        $content = str_replace("<div", '<p', $content);
-        $content = str_replace("</div>", '</p>', $content);
+        //$content = str_replace("<div", '<p', $content);
+        //$content = str_replace("</div>", '</p>', $content);
         if ($content && substr($content, 0, 2) != '<p') {
             $content = "<p style='font-size: 16px;line-height: 2;'>{$content} </p>";
         }

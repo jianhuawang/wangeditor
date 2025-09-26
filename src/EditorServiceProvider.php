@@ -10,8 +10,9 @@ class EditorServiceProvider extends ServiceProvider
     /**
      * {@inheritdoc}
      */
-    public function boot(WangEditor $extension)
+    public function boot()
     {
+        $extension = new WangEditor();
         if (!WangEditor::boot()) {
             return;
         }
