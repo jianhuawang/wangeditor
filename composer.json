@@ -1,0 +1,34 @@
+{
+    "name": "jianhuawang/wangeditor",
+    "description": "Rich text editor by Wangeditor for Laravel admin",
+    "version": "5.0",
+    "type": "library",
+    "keywords": ["laravel-admin", "extension", "editor", "wangeditor", "wangeditor"]],
+    "homepage": "https://github.com/jianhuawang/wangeditor",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "JianghuaWang",
+            "email": "610304002@qq.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.0.0",
+        "encore/laravel-admin": "~1.6"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "~6.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Encore\\Wang\\Editor\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Encore\\Wang\\Editor\\EditorServiceProvider"
+            ]
+        }
+    }
+}
