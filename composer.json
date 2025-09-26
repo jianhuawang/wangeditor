@@ -3,7 +3,7 @@
     "description": "Rich text editor by Wangeditor for Laravel admin",
     "version": "5.0",
     "type": "library",
-    "keywords": ["laravel-admin", "extension", "editor", "wangeditor", "wangeditor"]],
+    "keywords": ["laravel-admin", "extension", "editor", "wangeditor", "wangeditor"],
     "homepage": "https://github.com/jianhuawang/wangeditor",
     "license": "MIT",
     "authors": [
